@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Docs en goguette — démonstration Pluriface</title>
+<style>
+:root { --encre:#0f2a4f; --turq:#0a6d62; --turq-vif:#12b1a0; --papier:#fbf9f6; --carte:#fff; --filet:#e3ddd3; --gris:#5b6770; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--papier); color:#1f2933; font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+header { background:var(--encre); color:#fff; padding:18px 16px 14px; border-bottom:4px solid var(--turq-vif); }
+header h1 { margin:0; font-size:1.45rem; line-height:1.2; }
+header p { margin:4px 0 0; opacity:.9; font-size:.95rem; }
+.demo { background:#fff4e0; color:#7a4800; padding:10px 16px; font-size:.9rem; border-bottom:1px solid #f0d9a8; }
+main { padding:14px 16px 90px; max-width:720px; margin:0 auto; }
+.outils { display:flex; flex-wrap:wrap; gap:8px; margin:4px 0 14px; }
+button, select { font:inherit; }
+.btn { border:2px solid var(--encre); background:#fff; color:var(--encre); border-radius:12px; padding:10px 14px; font-weight:700; box-shadow:3px 3px 0 var(--encre); cursor:pointer; min-height:48px; }
+.btn[aria-pressed="true"] { background:var(--encre); color:#fff; }
+.btn:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--encre); }
+select { border:2px solid var(--encre); border-radius:12px; padding:10px 12px; background:#fff; color:var(--encre); font-weight:700; min-height:48px; max-width:100%; }
+h2 { font-size:1.08rem; color:var(--encre); margin:22px 0 8px; padding-bottom:4px; border-bottom:2px solid var(--encre); text-transform:capitalize; }
+h2 .auj { background:var(--turq-vif); color:var(--encre); border-radius:8px; padding:1px 8px; font-size:.8rem; margin-left:8px; text-transform:none; }
+.seance { background:var(--carte); border:1px solid var(--filet); border-radius:16px; padding:14px 14px 12px; margin:0 0 10px; }
+.seance h3 { margin:0 0 4px; font-size:1.12rem; color:var(--encre); line-height:1.25; }
+.lieu { margin:0; }
+.lieu b { color:var(--encre); }
+.meta { margin:6px 0 10px; color:var(--gris); font-size:.92rem; }
+.dist { color:var(--turq); font-weight:700; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; }
+.lien { display:inline-flex; align-items:center; min-height:48px; padding:8px 14px; border-radius:12px; border:2px solid var(--turq); color:var(--turq); font-weight:700; text-decoration:none; background:#fff; }
+.vide { color:var(--gris); padding:24px 0; }
+footer { color:var(--gris); font-size:.85rem; padding:8px 16px 28px; max-width:720px; margin:0 auto; }
+.sr { position:absolute; left:-9999px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Docs en goguette</h1>
+  <p>18 séances dans 11 villages · du 20 au 29 novembre 2026</p>
+</header>
+<p class="demo" role="note"><strong>Démonstration non officielle</strong>, réalisée par Pluriface à partir des données touristiques ouvertes. L’heure des séances n’y figure pas : elle est à vérifier auprès du festival.</p>
+<main>
+  <div class="outils">
+    <button class="btn" id="b-prog" aria-pressed="false">★ Mon programme</button>
+    <button class="btn" id="b-loc">Trier par distance</button>
+    <label class="sr" for="s-com">Filtrer par village</label>
+    <select id="s-com"><option value="">Tous les villages</option><option>Genouilly</option><option>Joncy</option><option>Jully-lès-Buxy</option><option>Le Rousset-Marizy</option><option>Messey-sur-Grosne</option><option>Saint-Boil</option><option>Saint-Clément-sur-Guye</option><option>Saint-Gengoux-le-National</option><option>Saint-Martin-du-Tartre</option><option>Saint-Micaud</option><option>Savianges</option></select>
+  </div>
+  <p id="etat" class="meta" role="status" aria-live="polite"></p>
+  <div id="liste"></div>
+</main>
+<footer>
+  Cette page fonctionne sans connexion une fois ouverte. Seul le bouton « Itinéraire » a besoin du réseau.<br>
+  Source : DATAtourisme, licence ouverte, fichier du 19/11/2026. Programme saisi par le Département de Saône-et-Loire.
+</footer>
+<script>
+const S = [{"id": "9595ace8", "titre": "Wolobougou", "date": "2026-11-20", "lieu": "Salle des fêtes Place Saint-Georges", "commune": "Messey-sur-Grosne", "lat": 46.6442, "lon": 4.74357, "jour": "vendredi 20 novembre"}, {"id": "bbf2ee23", "titre": "Mister Nobody contre Poutine", "date": "2026-11-21", "lieu": "Maison du Terroir 3, rue Lapins", "commune": "Genouilly", "lat": 46.6512, "lon": 4.57422, "jour": "samedi 21 novembre"}, {"id": "23fe3362", "titre": "Droits dans leurs bottes", "date": "2026-11-21", "lieu": "Salle des fêtes La Chaume", "commune": "Savianges", "lat": 46.69104, "lon": 4.61117, "jour": "samedi 21 novembre"}, {"id": "4f97a3f8", "titre": "Coexistence mon cul", "date": "2026-11-22", "lieu": "Maison du terroir 3, rue lapins", "commune": "Genouilly", "lat": 46.65125, "lon": 4.57422, "jour": "dimanche 22 novembre"}, {"id": "2dcc8fca", "titre": "Cultiver la pluie", "date": "2026-11-22", "lieu": "Le bourg Salle de la Mairie", "commune": "Saint-Clément-sur-Guye", "lat": 46.61525, "lon": 4.58318, "jour": "dimanche 22 novembre"}, {"id": "2a51b96a", "titre": "Une autre guerre (sauve qui peut ma vie !)", "date": "2026-11-23", "lieu": "Salle des fêtes chemin de la Corne", "commune": "Joncy", "lat": 46.60641, "lon": 4.55494, "jour": "lundi 23 novembre"}, {"id": "c25766e5", "titre": "Kerguelen, aux confins du monde", "date": "2026-11-23", "lieu": "Foyer rural Rue des Tanneries", "commune": "Saint-Gengoux-le-National", "lat": 46.61313, "lon": 4.66312, "jour": "lundi 23 novembre"}, {"id": "d56e4dcc", "titre": "Regards croisés", "date": "2026-11-23", "lieu": "Foyer rural Rue des Tanneries", "commune": "Saint-Gengoux-le-National", "lat": 46.61317, "lon": 4.66314, "jour": "lundi 23 novembre"}, {"id": "629482f8", "titre": "Les petites mains", "date": "2026-11-24", "lieu": "Salle des fêtes Le bourg", "commune": "Jully-lès-Buxy", "lat": 46.6909, "lon": 4.69215, "jour": "mardi 24 novembre"}, {"id": "aa91f333", "titre": "Tout va bien", "date": "2026-11-25", "lieu": "Le Bourg Salle des fêtes", "commune": "Saint-Martin-du-Tartre", "lat": 46.64132, "lon": 4.61012, "jour": "mercredi 25 novembre"}, {"id": "4746137e", "titre": "Tokyo-Aubusson, voyage en tapisserie de Hayao Miyazaki", "date": "2026-11-26", "lieu": "Le Bourg Salle des fêtes du Rousset", "commune": "Le Rousset-Marizy", "lat": 46.56915, "lon": 4.46321, "jour": "jeudi 26 novembre"}, {"id": "031d49f3", "titre": "Une histoire de la tapisserie", "date": "2026-11-26", "lieu": "Le Bourg Salle des fêtes du Rousset", "commune": "Le Rousset-Marizy", "lat": 46.56916, "lon": 4.46321, "jour": "jeudi 26 novembre"}, {"id": "6c969f16", "titre": "Un renard sous une lune rose", "date": "2026-11-27", "lieu": "Salle des fêtes 5, place de la salle des fêtes", "commune": "Saint-Boil", "lat": 46.65521, "lon": 4.68341, "jour": "vendredi 27 novembre"}, {"id": "16f0bf48", "titre": "Les sirènes de Dieppe", "date": "2026-11-28", "lieu": "1 route de Curtil Cave des Vignerons de Buxy", "commune": "Saint-Gengoux-le-National", "lat": 46.60974, "lon": 4.6637, "jour": "samedi 28 novembre"}, {"id": "7c0b0b62", "titre": "Kerguelen aux confins du monde", "date": "2026-11-28", "lieu": "Le Bourg Salle d'animation rurale", "commune": "Saint-Micaud", "lat": 46.69222, "lon": 4.54636, "jour": "samedi 28 novembre"}, {"id": "a152f536", "titre": "Atelier découverte du cinéma d'animation", "date": "2026-11-29", "lieu": "Le Colombier Caserne des pompiers", "commune": "Saint-Gengoux-le-National", "lat": 46.61023, "lon": 4.6605, "jour": "dimanche 29 novembre"}, {"id": "48d92971", "titre": "Nanouk l’esquimau", "date": "2026-11-29", "lieu": "Le Colombier Caserne des pompiers", "commune": "Saint-Gengoux-le-National", "lat": 46.61023, "lon": 4.6605, "jour": "dimanche 29 novembre"}, {"id": "e875fbd8", "titre": "She", "date": "2026-11-29", "lieu": "Mairie 1 Place de l'Hôtel de Ville", "commune": "Saint-Gengoux-le-National", "lat": 46.61475, "lon": 4.6627, "jour": "dimanche 29 novembre"}];
+const AUJ = new Date().toISOString().slice(0, 10);
+let favoris = [];
+try { favoris = JSON.parse(localStorage.getItem('deg-favoris') || '[]'); } catch (e) { favoris = []; }
+let seulementFavoris = false, village = '', position = null;
+
+function km(a, b, c, d) {
+  const r = Math.PI / 180, dp = (c - a) * r, dl = (d - b) * r;
+  const h = Math.sin(dp / 2) ** 2 + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dl / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+function echappe(t) { const d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+function affiche() {
+  let l = S.filter(s => (!seulementFavoris || favoris.includes(s.id)) && (!village || s.commune === village));
+  if (position) l.forEach(s => s.d = km(position.lat, position.lon, s.lat, s.lon));
+  const zone = document.getElementById('liste');
+  if (!l.length) {
+    zone.innerHTML = '<p class="vide">' + (seulementFavoris ? 'Aucune séance dans votre programme. Touchez ★ sur une séance pour l’ajouter.' : 'Aucune séance pour ce village.') + '</p>';
+    return;
+  }
+  let h = '', jour = '';
+  if (position) l = l.slice().sort((a, b) => a.date.localeCompare(b.date) || a.d - b.d);
+  for (const s of l) {
+    if (s.date !== jour) {
+      jour = s.date;
+      h += '<h2>' + echappe(s.jour) + (s.date === AUJ ? '<span class="auj">aujourd’hui</span>' : '') + '</h2>';
+    }
+    const fav = favoris.includes(s.id);
+    h += '<article class="seance"><h3>' + echappe(s.titre) + '</h3>'
+      + '<p class="lieu"><b>' + echappe(s.commune) + '</b> — ' + echappe(s.lieu) + '</p>'
+      + '<p class="meta">Heure non renseignée dans la base ouverte'
+      + (position ? ' · <span class="dist">à ' + (s.d < 10 ? s.d.toFixed(1).replace('.', ',') : Math.round(s.d)) + ' km de vous</span>' : '') + '</p>'
+      + '<div class="actions">'
+      + '<button class="btn" data-id="' + s.id + '" aria-pressed="' + fav + '" aria-label="' + (fav ? 'Retirer ' : 'Ajouter ') + echappe(s.titre) + (fav ? ' de' : ' à') + ' mon programme">' + (fav ? '★ Dans mon programme' : '☆ Ajouter') + '</button>'
+      + '<a class="lien" href="https://www.openstreetmap.org/?mlat=' + s.lat + '&mlon=' + s.lon + '#map=16/' + s.lat + '/' + s.lon + '" aria-label="Itinéraire vers ' + echappe(s.lieu) + ', ' + echappe(s.commune) + ' (nécessite une connexion)">Itinéraire</a>'
+      + '</div></article>';
+  }
+  zone.innerHTML = h;
+}
+
+document.getElementById('liste').addEventListener('click', e => {
+  const b = e.target.closest('button[data-id]');
+  if (!b) return;
+  const id = b.dataset.id;
+  favoris = favoris.includes(id) ? favoris.filter(x => x !== id) : favoris.concat(id);
+  try { localStorage.setItem('deg-favoris', JSON.stringify(favoris)); } catch (e) {}
+  document.getElementById('etat').textContent = favoris.includes(id) ? 'Séance ajoutée à votre programme.' : 'Séance retirée de votre programme.';
+  affiche();
+});
+document.getElementById('b-prog').addEventListener('click', e => {
+  seulementFavoris = !seulementFavoris;
+  e.currentTarget.setAttribute('aria-pressed', seulementFavoris);
+  affiche();
+});
+document.getElementById('s-com').addEventListener('change', e => { village = e.target.value; affiche(); });
+document.getElementById('b-loc').addEventListener('click', () => {
+  const etat = document.getElementById('etat');
+  if (!navigator.geolocation) { etat.textContent = 'La position n’est pas disponible sur cet appareil.'; return; }
+  etat.textContent = 'Recherche de votre position…';
+  navigator.geolocation.getCurrentPosition(
+    p => { position = { lat: p.coords.latitude, lon: p.coords.longitude }; etat.textContent = 'Séances triées par distance. Votre position ne quitte pas le téléphone.'; affiche(); },
+    () => { etat.textContent = 'Position refusée ou introuvable. Le programme reste trié par date.'; });
+});
+affiche();
+</script>
+</body>
+</html>
